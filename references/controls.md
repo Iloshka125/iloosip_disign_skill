@@ -111,13 +111,22 @@
     }
     .track::before {
       content: "";
+      position: relative;
+      inset-inline-start: 0;
       inline-size: .9em;
       block-size: .9em;
       border-radius: 50%;
       background: currentColor;
     }
+    .choice > input[role="switch"]:checked + .track::before {
+      inset-inline-start: calc(100% - .9em);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .track::before {
+        transition: inset-inline-start var(--motion-control, 160ms) ease-out;
+      }
+    }
     .choice > input[role="switch"]:checked + .track {
-      justify-content: flex-end;
       color: var(--switch-on-text, HighlightText);
       background: var(--switch-on, Highlight);
     }
