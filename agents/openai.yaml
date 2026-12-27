@@ -1,0 +1,4 @@
+interface:
+  display_name: "iloosip_disign_skill"
+  short_description: "Дизайн, доработка и проверка UX/UI на ПК и телефоне"
+  default_prompt: "Используй $iloosip_disign_skill для разбора главного сценария на ПК и телефоне. Покажи, что мешает пользователю и какую правку стоит сделать первой."
