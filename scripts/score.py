@@ -8,6 +8,10 @@ from pathlib import Path
 
 FIELDS = ["id", "criterion", "status", "score", "priority", "evidence", "check"]
 RUBRIC = Path(__file__).resolve().parents[1] / "references" / "criteria.md"
+# Existing 120-row reviews retain the exact question used during their audit.
+PRIOR_CHECKS = {
+    "05.3": "Контуры, фокус, выбранное значение и графические маркеры различимы рядом с соседними поверхностями?",
+}
 OLD_GROUPS = (
     ("Визуал", 15),
     ("Поиск и выбор", 20),
@@ -90,7 +94,8 @@ def read(path):
             label, group, question = items[key]
             if not row["evidence"].strip() or not row["criterion"].strip():
                 raise ValueError(f"{key}: supply evidence or reason for omission")
-            if not legacy and (row["criterion"].strip() != label or row["check"].strip() != question):
+            if not legacy and (row["criterion"].strip() != label or
+                               row["check"].strip() not in (question, PRIOR_CHECKS.get(key))):
                 raise ValueError(f"{key}: title or check differs from rubric")
             raw = row["score"].strip()
             status = row.get("status", "checked" if raw else "unknown").strip().lower()
